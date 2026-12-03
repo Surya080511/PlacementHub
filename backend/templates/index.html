@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlacementHub | Campus Placement Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>🎓 PlacementHub</h2>
+
+        <p class="sidebar-subtitle">CAMPUS CAREER PORTAL</p>
+
+        <nav>
+            <a class="active" href="#">🏠 Dashboard</a>
+            <a href="#jobs">💼 Browse Jobs</a>
+            <a href="#companies">🏢 Companies</a>
+            <a href="#profile">👨‍🎓 Student Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Connecting Students</p>
+            <p>With Career Opportunities</p>
+            <small>PlacementHub © 2026</small>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Header -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your campus placement journey</p>
+            </div>
+
+            <div class="user">
+                <span>👨‍🎓 Student Portal</span>
+            </div>
+
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome">
+
+            <div class="welcome-content">
+                <span class="welcome-tag">YOUR CAREER STARTS HERE</span>
+
+                <h2>Welcome to PlacementHub!</h2>
+
+                <p>
+                    Discover exciting career opportunities, explore top companies,
+                    and take the next step towards your professional future.
+                </p>
+
+                <a href="#jobs" class="primary-btn">
+                    Explore Opportunities →
+                </a>
+            </div>
+
+            <div class="welcome-icon">
+                🎯
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">💼</div>
+                <h3>Available Jobs</h3>
+                <h2 id="totalJobs">Loading...</h2>
+                <p>Explore job opportunities</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏢</div>
+                <h3>Recruiting Companies</h3>
+                <h2>3</h2>
+                <p>Explore company opportunities</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <h3>Eligibility Checker</h3>
+                <h2>10.0</h2>
+                <p>CGPA based job filtering</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <h3>Placement Portal</h3>
+                <h2>Active</h2>
+                <p>Discover your next opportunity</p>
+            </div>
+
+        </section>
+
+        <!-- Jobs Section -->
+        <section id="jobs">
+
+            <div class="section-header">
+                <h2>Latest Job Opportunities</h2>
+                <p>Find the right opportunity to match your skills and qualifications.</p>
+            </div>
+
+            <!-- Search -->
+            <div class="job-search">
+                <input
+                    type="text"
+                    id="jobSearch"
+                    placeholder="🔍 Search by job title or company..."
+                >
+            </div>
+
+            <!-- Eligibility Filter -->
+            <div class="eligibility-filter">
+
+                <label for="studentCgpa">
+                    Your CGPA:
+                </label>
+
+                <input
+                    type="number"
+                    id="studentCgpa"
+                    min="0"
+                    max="10"
+                    step="0.01"
+                    placeholder="Enter CGPA (e.g. 6.8)"
+                >
+
+                <label class="filter-checkbox">
+                    <input type="checkbox" id="eligibleOnly">
+                    Show only eligible jobs
+                </label>
+
+            </div>
+
+            <!-- Dynamic Jobs -->
+            <div id="jobList" class="job-grid">
+                <p>Loading job listings...</p>
+            </div>
+
+        </section>
+
+        <!-- Companies Section -->
+        <section id="companies">
+
+            <div class="section-header">
+                <h2>Recruiting Companies</h2>
+                <p>Explore organizations offering career opportunities.</p>
+            </div>
+
+            <div class="company-grid">
+
+                <div class="company-card">
+                    <span>🏢</span>
+                    <h3>Infosys</h3>
+                    <p>Technology & IT Services</p>
+                </div>
+
+                <div class="company-card">
+                    <span>🏢</span>
+                    <h3>Accenture</h3>
+                    <p>Consulting & Technology</p>
+                </div>
+
+                <div class="company-card">
+                    <span>🏢</span>
+                    <h3>Microsoft</h3>
+                    <p>Software & Cloud Technology</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile">
+
+            <div class="section-header">
+                <h2>Student Profile</h2>
+                <p>Your academic background is important for placement eligibility.</p>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    👨‍🎓
+                </div>
+
+                <div>
+                    <h3>Student Portal</h3>
+                    <p>PlacementHub Campus Placement Management System</p>
+                    <p><strong>Purpose:</strong> Explore jobs and check eligibility</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>PlacementHub | Campus Placement Management System</p>
+            <p>Designed to connect students with career opportunities.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlacementHub | Manage Jobs</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="manage-jobs-page">
+
+    <div class="manage-jobs-container">
+
+        <!-- Header -->
+        <header class="manage-jobs-header">
+
+            <div class="manage-jobs-brand">
+                <span class="manage-jobs-logo">🎓</span>
+
+                <div>
+                    <h1>PlacementHub</h1>
+                    <p>Administration Portal</p>
+                </div>
+            </div>
+
+            <nav class="manage-jobs-nav">
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('manage_jobs') }}" class="active">Manage Jobs</a>
+                <a href="{{ url_for('logout') }}" class="manage-jobs-logout">Logout</a>
+            </nav>
+
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="manage-jobs-welcome">
+
+            <div>
+                <span class="manage-jobs-tag">ADMINISTRATOR</span>
+
+                <h2>Manage Placement Drives</h2>
+
+                <p>
+                    Create job opportunities, update placement details,
+                    and manage company recruitment drives.
+                </p>
+            </div>
+
+            <div class="manage-jobs-banner-icon">💼</div>
+
+        </section>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="manage-jobs-flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Add Job Form -->
+        <section class="manage-jobs-form-section">
+
+            <div class="manage-jobs-section-heading">
+                <div>
+                    <h2>Post a New Job</h2>
+                    <p>Enter the recruitment details below.</p>
+                </div>
+
+                <span class="manage-jobs-section-icon">➕</span>
+            </div>
+
+            <form method="POST" class="manage-jobs-form">
+
+                <div class="manage-jobs-form-grid">
+
+                    <div class="manage-jobs-field">
+                        <label for="company_id">Company</label>
+
+                        <select name="company_id" id="company_id" required>
+                            <option value="">Select Company</option>
+
+                            {% for company in companies %}
+                                <option value="{{ company.company_id }}">
+                                    {{ company.company_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="manage-jobs-field">
+                        <label for="job_title">Job Title</label>
+
+                        <input type="text"
+                               name="job_title"
+                               id="job_title"
+                               placeholder="e.g. Software Engineer"
+                               required>
+                    </div>
+
+                    <div class="manage-jobs-field full-width">
+                        <label for="job_description">Job Description</label>
+
+                        <textarea name="job_description"
+                                  id="job_description"
+                                  rows="4"
+                                  placeholder="Describe the role, responsibilities and required skills..."></textarea>
+                    </div>
+
+                    <div class="manage-jobs-field">
+                        <label for="eligibility_cgpa">Minimum CGPA</label>
+
+                        <input type="number"
+                               name="eligibility_cgpa"
+                               id="eligibility_cgpa"
+                               min="0"
+                               max="10"
+                               step="0.01"
+                               placeholder="e.g. 7.00"
+                               required>
+                    </div>
+
+                    <div class="manage-jobs-field">
+                        <label for="salary_lpa">Salary (LPA)</label>
+
+                        <input type="number"
+                               name="salary_lpa"
+                               id="salary_lpa"
+                               min="0"
+                               step="0.01"
+                               placeholder="e.g. 6.50"
+                               required>
+                    </div>
+
+                    <div class="manage-jobs-field">
+                        <label for="job_location">Job Location</label>
+
+                        <input type="text"
+                               name="job_location"
+                               id="job_location"
+                               placeholder="e.g. Bangalore"
+                               required>
+                    </div>
+
+                    <div class="manage-jobs-field">
+                        <label for="application_deadline">Application Deadline</label>
+
+                        <input type="date"
+                               name="application_deadline"
+                               id="application_deadline"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="manage-jobs-form-footer">
+                    <p>Ensure all recruitment details are accurate before posting.</p>
+
+                    <button type="submit" class="manage-jobs-submit">
+                        + Add Job Opportunity
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Existing Jobs -->
+        <section class="manage-jobs-table-section">
+
+            <div class="manage-jobs-section-heading">
+                <div>
+                    <h2>Existing Job Opportunities</h2>
+                    <p>Review, edit or remove posted jobs.</p>
+                </div>
+
+                <span class="manage-jobs-section-icon">📋</span>
+            </div>
+
+            {% if jobs %}
+
+                <div class="manage-jobs-table-wrapper">
+
+                    <table class="manage-jobs-table">
+
+                        <thead>
+                            <tr>
+                                <th>Job ID</th>
+                                <th>Company</th>
+                                <th>Job Title</th>
+                                <th>Min. CGPA</th>
+                                <th>Salary (LPA)</th>
+                                <th>Location</th>
+                                <th>Deadline</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for job in jobs %}
+
+                                <tr>
+                                    <td>
+                                        <span class="manage-jobs-id">
+                                            #{{ job.job_id }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="manage-jobs-company">
+                                            {{ job.company_name }}
+                                        </strong>
+                                    </td>
+
+                                    <td>{{ job.job_title }}</td>
+
+                                    <td>{{ job.eligibility_cgpa }}</td>
+
+                                    <td>
+                                        <span class="manage-jobs-salary">
+                                            ₹{{ job.salary_lpa }} LPA
+                                        </span>
+                                    </td>
+
+                                    <td>{{ job.job_location }}</td>
+
+                                    <td>{{ job.application_deadline }}</td>
+
+                                    <td>
+                                        <div class="manage-jobs-actions">
+
+                                            <a href="{{ url_for('edit_job', job_id=job.job_id) }}"
+                                               class="manage-jobs-edit">
+                                                Edit
+                                            </a>
+
+                                            <form action="{{ url_for('delete_job', job_id=job.job_id) }}"
+                                                  method="POST"
+                                                  onsubmit="return confirm('Are you sure you want to delete this job?');">
+
+                                                <button type="submit"
+                                                        class="manage-jobs-delete">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="manage-jobs-empty">
+                    <div>📂</div>
+                    <h3>No Jobs Available</h3>
+                    <p>Add a new job opportunity using the form above.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Bottom Navigation -->
+        <div class="manage-jobs-bottom-actions">
+            <a href="{{ url_for('admin_dashboard') }}">
+                ← Back to Admin Dashboard
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="manage-jobs-footer">
+            <p>© 2026 PlacementHub | Campus Placement Management System</p>
+            <p>Administrator Control Panel</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

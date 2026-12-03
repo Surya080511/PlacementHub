@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlacementHub | Edit Job</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="edit-job-page">
+
+    <div class="edit-job-container">
+
+        <!-- Header -->
+        <header class="edit-job-header">
+
+            <div class="edit-job-brand">
+                <span class="edit-job-logo">🎓</span>
+
+                <div>
+                    <h1>PlacementHub</h1>
+                    <p>Administration Portal</p>
+                </div>
+            </div>
+
+            <nav class="edit-job-nav">
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('manage_jobs') }}" class="active">Manage Jobs</a>
+                <a href="{{ url_for('logout') }}" class="edit-job-logout">Logout</a>
+            </nav>
+
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="edit-job-welcome">
+
+            <div>
+                <span class="edit-job-tag">ADMINISTRATOR</span>
+
+                <h2>Edit Job Details</h2>
+
+                <p>
+                    Update the company, eligibility criteria,
+                    salary, location, and deadline for this opportunity.
+                </p>
+            </div>
+
+            <div class="edit-job-banner-icon">✏️</div>
+
+        </section>
+
+        <!-- Edit Form -->
+        <section class="edit-job-form-section">
+
+            <div class="edit-job-section-heading">
+                <div>
+                    <h2>Update Placement Opportunity</h2>
+                    <p>Modify the required details and save your changes.</p>
+                </div>
+
+                <span class="edit-job-section-icon">💼</span>
+            </div>
+
+            <form method="POST" class="edit-job-form">
+
+                <div class="edit-job-form-grid">
+
+                    <div class="edit-job-field">
+                        <label for="company_id">Company</label>
+
+                        <select name="company_id" id="company_id" required>
+
+                            {% for company in companies %}
+                                <option value="{{ company.company_id }}"
+                                    {% if company.company_id == job.company_id %}
+                                        selected
+                                    {% endif %}>
+                                    {{ company.company_name }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label for="job_title">Job Title</label>
+
+                        <input type="text"
+                               name="job_title"
+                               id="job_title"
+                               value="{{ job.job_title }}"
+                               required>
+                    </div>
+
+                    <div class="edit-job-field full-width">
+                        <label for="job_description">Job Description</label>
+
+                        <textarea name="job_description"
+                                  id="job_description"
+                                  rows="4"
+                                  placeholder="Enter job responsibilities and required skills...">{{ job.job_description or '' }}</textarea>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label for="eligibility_cgpa">Minimum CGPA</label>
+
+                        <input type="number"
+                               name="eligibility_cgpa"
+                               id="eligibility_cgpa"
+                               min="0"
+                               max="10"
+                               step="0.01"
+                               value="{{ job.eligibility_cgpa }}"
+                               required>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label for="salary_lpa">Salary (LPA)</label>
+
+                        <input type="number"
+                               name="salary_lpa"
+                               id="salary_lpa"
+                               min="0"
+                               step="0.01"
+                               value="{{ job.salary_lpa }}"
+                               required>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label for="job_location">Job Location</label>
+
+                        <input type="text"
+                               name="job_location"
+                               id="job_location"
+                               value="{{ job.job_location }}"
+                               required>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label for="application_deadline">Application Deadline</label>
+
+                        <input type="date"
+                               name="application_deadline"
+                               id="application_deadline"
+                               value="{{ job.application_deadline }}"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="edit-job-form-footer">
+
+                    <a href="{{ url_for('manage_jobs') }}"
+                       class="edit-job-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="edit-job-save">
+                        ✓ Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="edit-job-footer">
+            <p>© 2026 PlacementHub | Campus Placement Management System</p>
+            <p>Administrator Control Panel</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

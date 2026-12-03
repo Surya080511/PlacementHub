@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlacementHub | Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-panel-page">
+
+    <div class="admin-panel-container">
+
+        <!-- Header -->
+        <header class="admin-panel-header">
+
+            <div class="admin-panel-brand">
+                <span class="admin-panel-logo">🎓</span>
+
+                <div>
+                    <h1>PlacementHub</h1>
+                    <p>Administration Portal</p>
+                </div>
+            </div>
+
+            <nav class="admin-panel-nav">
+                <a href="{{ url_for('admin_dashboard') }}" class="active">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('manage_jobs') }}">
+                    Manage Jobs
+                </a>
+
+                <a href="{{ url_for('student_dashboard') }}">
+                    Student View
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="admin-logout">
+                    Logout
+                </a>
+            </nav>
+
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="admin-panel-welcome">
+
+            <div>
+                <span class="admin-panel-tag">ADMINISTRATOR</span>
+
+                <h2>Admin Dashboard</h2>
+
+                <p>
+                    Manage campus placements, monitor applications,
+                    and oversee student recruitment activities.
+                </p>
+            </div>
+
+            <div class="admin-welcome-icon">
+                📊
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="admin-overview">
+
+            <div class="admin-overview-heading">
+                <h2>Placement Overview</h2>
+                <p>Current system statistics</p>
+            </div>
+
+            <div class="admin-overview-grid">
+
+                <div class="admin-overview-card">
+                    <div class="admin-overview-icon blue-icon">👨‍🎓</div>
+
+                    <div>
+                        <p>Total Students & Users</p>
+                        <h3>{{ total_users }}</h3>
+                    </div>
+                </div>
+
+                <div class="admin-overview-card">
+                    <div class="admin-overview-icon purple-icon">🏢</div>
+
+                    <div>
+                        <p>Total Companies</p>
+                        <h3>{{ total_companies }}</h3>
+                    </div>
+                </div>
+
+                <div class="admin-overview-card">
+                    <div class="admin-overview-icon green-icon">💼</div>
+
+                    <div>
+                        <p>Total Job Listings</p>
+                        <h3>{{ total_jobs }}</h3>
+                    </div>
+                </div>
+
+                <div class="admin-overview-card">
+                    <div class="admin-overview-icon orange-icon">📄</div>
+
+                    <div>
+                        <p>Total Applications</p>
+                        <h3>{{ total_applications }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Applications -->
+        <section class="admin-recent-section">
+
+            <div class="admin-recent-heading">
+                <div>
+                    <h2>Recent Applications</h2>
+                    <p>Review student applications and update their status.</p>
+                </div>
+
+                <span class="admin-record-label">
+                    Latest Records
+                </span>
+            </div>
+
+            {% if recent_applications %}
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-modern-table">
+
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Student</th>
+                                <th>Company</th>
+                                <th>Job Role</th>
+                                <th>Application Status</th>
+                                <th>Applied On</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for application in recent_applications %}
+
+                                <tr>
+
+                                    <td>
+                                        <span class="admin-application-id">
+                                            #{{ application.application_id }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="admin-student-name">
+                                            {{ application.student_name }}
+                                        </strong>
+                                    </td>
+
+                                    <td>{{ application.company_name }}</td>
+
+                                    <td>{{ application.job_title }}</td>
+
+                                    <td>
+                                        <form
+                                            class="admin-status-form"
+                                            action="{{ url_for('update_application_status', application_id=application.application_id) }}"
+                                            method="POST">
+
+                                            <select name="status" required>
+
+                                                <option value="Pending"
+                                                    {% if application.status == 'Pending' %}selected{% endif %}>
+                                                    Pending
+                                                </option>
+
+                                                <option value="Shortlisted"
+                                                    {% if application.status == 'Shortlisted' %}selected{% endif %}>
+                                                    Shortlisted
+                                                </option>
+
+                                                <option value="Rejected"
+                                                    {% if application.status == 'Rejected' %}selected{% endif %}>
+                                                    Rejected
+                                                </option>
+
+                                                <option value="Selected"
+                                                    {% if application.status == 'Selected' %}selected{% endif %}>
+                                                    Selected
+                                                </option>
+
+                                            </select>
+
+                                            <button type="submit">
+                                                Update
+                                            </button>
+
+                                        </form>
+                                    </td>
+
+                                    <td>
+                                        <span class="admin-date">
+                                            {{ application.application_date }}
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="admin-empty-state">
+                    <div>📋</div>
+                    <h3>No Applications Yet</h3>
+                    <p>Student applications will appear here once submitted.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="admin-panel-footer">
+            <p>© 2026 PlacementHub | Campus Placement Management System</p>
+            <p>Administrator Control Panel</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

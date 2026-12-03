@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | PlacementHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="applications-page">
+
+    <div class="applications-container">
+
+        <!-- Header -->
+        <header class="applications-header">
+            <div class="applications-brand">
+                <span class="applications-logo">🎓</span>
+                <div>
+                    <h1>PlacementHub</h1>
+                    <p>My Job Applications</p>
+                </div>
+            </div>
+
+            <a href="{{ url_for('student_dashboard') }}"
+               class="applications-back-button">
+                ← Dashboard
+            </a>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="applications-welcome">
+            <h2>Track Your Applications</h2>
+            <p>
+                Keep track of the jobs you've applied for and monitor
+                your application status.
+            </p>
+        </section>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="applications-flash">
+                    {% for message in messages %}
+                        <p>ℹ️ {{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Applications List -->
+        <section class="applications-section">
+
+            <div class="applications-section-heading">
+                <h2>My Applications</h2>
+
+                {% if applications %}
+                    <span class="applications-count">
+                        {{ applications|length }} Application(s)
+                    </span>
+                {% endif %}
+            </div>
+
+            {% if applications %}
+
+                <div class="applications-grid">
+
+                    {% for application in applications %}
+
+                        <article class="application-card">
+
+                            <div class="application-card-header">
+                                <div>
+                                    <h3>{{ application.job_title }}</h3>
+                                    <p class="application-company">
+                                        🏢 {{ application.company_name }}
+                                    </p>
+                                </div>
+
+                                <span class="application-status
+                                    {% if application.status == 'Selected' %}
+                                        status-selected
+                                    {% elif application.status == 'Shortlisted' %}
+                                        status-shortlisted
+                                    {% elif application.status == 'Rejected' %}
+                                        status-rejected
+                                    {% else %}
+                                        status-pending
+                                    {% endif %}">
+                                    {{ application.status }}
+                                </span>
+                            </div>
+
+                            <div class="application-details">
+
+                                <div class="application-detail">
+                                    <span>📍 Location</span>
+                                    <strong>{{ application.job_location }}</strong>
+                                </div>
+
+                                <div class="application-detail">
+                                    <span>💰 Salary</span>
+                                    <strong>₹{{ application.salary_lpa }} LPA</strong>
+                                </div>
+
+                                <div class="application-detail">
+                                    <span>📅 Applied On</span>
+                                    <strong>{{ application.application_date }}</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="application-card-footer">
+                                <span>Application ID: #{{ application.application_id }}</span>
+                                <span>PlacementHub</span>
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="applications-empty-state">
+                    <div class="empty-state-icon">📄</div>
+                    <h3>No Applications Yet</h3>
+                    <p>
+                        You haven't applied to any jobs yet.
+                        Browse available opportunities and start your placement journey.
+                    </p>
+
+                    <a href="{{ url_for('home') }}" class="applications-primary-button">
+                        Browse Available Jobs →
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Bottom Actions -->
+        <div class="applications-actions">
+            <a href="{{ url_for('home') }}" class="applications-primary-button">
+                Browse Jobs
+            </a>
+
+            <a href="{{ url_for('student_dashboard') }}"
+               class="applications-secondary-button">
+                Back to Dashboard
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="applications-footer">
+            <p>© 2026 PlacementHub | Campus Placement Management System</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
