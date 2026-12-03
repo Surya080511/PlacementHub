@@ -158,13 +158,13 @@ SOA ITER, Bhubaneswar
 ## 📸 Project Screenshots
 
 ### Homepage
-![Homepage](screenshots/homepage.png)
+![Homepage](Screenshots/homepage.png)
 
 ### Student Dashboard
-![Student Dashboard](screenshots/student-dashboard.png)
+![Student Dashboard](Screenshots/student-dashboard.png)
 
 ### My Applications
-![My Applications](screenshots/applications.png)
+![My Applications](Screenshots/applications.png)
 
 ### Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
+![Admin Dashboard](Screenshots/admin-dashboard.png)
