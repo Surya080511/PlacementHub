@@ -155,3 +155,16 @@ http://127.0.0.1:5000
 B.Tech – Computer Science and Engineering
 
 SOA ITER, Bhubaneswar
+## 📸 Project Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Student Dashboard
+![Student Dashboard](screenshots/student-dashboard.png)
+
+### My Applications
+![My Applications](screenshots/applications.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
